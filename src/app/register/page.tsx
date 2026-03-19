@@ -40,8 +40,8 @@ export default function register() {
             console.log("Register success:", res)
             router.push("/")
 
-        } catch (err) {
-            console.error(err)
+        } catch (err: any) {
+            alert(err.message || "เกิดข้อผิดพลาดบางอย่าง");
         }
     }
 

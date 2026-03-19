@@ -13,9 +13,11 @@ export default async function userRegister( nameUser:string , telephoneUser:stri
         }),
     })
 
+    const data = await response.json()
+
     if(!response.ok) {
-        throw new Error("Fail to register")
+        throw new Error(data.message || "Email address already in use");
     }
 
-    return await response.json()
+    return data
 }
