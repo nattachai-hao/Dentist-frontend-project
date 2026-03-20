@@ -69,7 +69,7 @@ export default function BookingPage() {
                             if (value) {
                                 const formattedDate = value.format("YYYY-MM-DDTHH:mm:ss.000") + "Z";
                                 setBookDate(formattedDate);
-                                console.log("Date for API:", formattedDate); 
+                                // console.log("Date for API:", formattedDate); 
                             } else {
                                 setBookDate("");
                             }

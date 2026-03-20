@@ -8,7 +8,8 @@ import { useEffect, useReducer, useState } from "react"
 
 type BookingAction = 
     {type: 'SET_BOOKINGS', payload: booking[]} |
-    {type: 'REMOVE_BOOKING', id: string}
+    {type: 'REMOVE_BOOKING', id: string} |
+    {type: 'UPDATE_BOOKING', id: string, payload: any}
 
 function bookingReducer(state: booking[], action: BookingAction) {
     switch (action.type) {
@@ -16,6 +17,8 @@ function bookingReducer(state: booking[], action: BookingAction) {
             return action.payload
         case 'REMOVE_BOOKING' :
             return state.filter((b)=>b._id!==action.id)
+        case 'UPDATE_BOOKING' :
+            return state.map((b) => b._id === action.id ? { ...b, ...action.payload } : b);
         default :
             return state;
     }
@@ -26,7 +29,8 @@ export default function User() {
     const [hasFetched, setHasFetched] = useState(false);
     const [bookings, dispatchBookings] = useReducer(bookingReducer,[])
     const {data:session} = useSession()
-    const token = (session?.user as any).token
+   
+    const token = (session?.user as any)?.token
     
 
     useEffect(()=>{
@@ -38,7 +42,7 @@ export default function User() {
             }
         }
         fetchBooking()
-    },[session,hasFetched])
+    },[token,hasFetched])
 
     if(!session || !token) return null
     

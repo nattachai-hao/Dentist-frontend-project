@@ -1,4 +1,4 @@
-export default async function deleteBooking(token:string,bookingId:string) {
+export default async function deleteBooking(token:string, bookingId:string) {
 
     const response = await fetch(`https://backend-project-nine-pi.vercel.app/api/v1/appointments/${bookingId}`,{
         method:"DELETE",
@@ -11,6 +11,6 @@ export default async function deleteBooking(token:string,bookingId:string) {
     const status = await response.json();
 
     if(!response.ok) {
-        throw new Error(status.message || "ลบไม่ได้")
+        throw new Error(status.message || "cannot delete booking")
     }
 }
