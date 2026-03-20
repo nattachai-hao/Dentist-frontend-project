@@ -34,7 +34,7 @@ export default function BookingPage() {
         }
 
         try {
-           await booking((session?.user as any).token, selectedDentist, bookDate)
+            await booking((session?.user as any).token, selectedDentist, bookDate)
             alert("จองสำเร็จ")
         } catch (err: any) {
             alert(err.message || "เกิดข้อผิดพลาดบางอย่าง");
