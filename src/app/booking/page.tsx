@@ -5,12 +5,14 @@ import booking from "@/libs/booking"
 import DateReserve from "@/components/DateReserve"
 import { Dayjs } from "dayjs";
 import { useSession } from "next-auth/react"
+import getAvailableTime from "@/libs/getAvailableTime"
 
 export default function BookingPage() {
 
     const [dentists, setDentists] = useState<any[]>([])
     const [selectedDentist, setSelectedDentist] = useState("")
     const [bookDate, setBookDate] = useState<string>("")
+    const [Day, setDay] = useState<string>("")
     const { data: session } = useSession()
 
     useEffect(() => {
@@ -24,22 +26,44 @@ export default function BookingPage() {
 
     const handleBooking = async () => {
         if (!selectedDentist || !bookDate) {
-            alert("กรุณาเลือกหมอและวันที่ก่อน")
+            alert("Please select a doctor and date first.")
             return
         }
 
         if (!session?.user) {
-            alert("กรุณา login ก่อน")
+            alert("Please login first.")
             return
         }
 
         try {
             await booking((session?.user as any).token, selectedDentist, bookDate)
-            alert("จองสำเร็จ")
+            alert("Successfully reserved")
         } catch (err: any) {
-            alert(err.message || "เกิดข้อผิดพลาดบางอย่าง");
+            alert(err.message || "Something Wrong");
         }
     }   
+
+    const handleGetAvailableTime = async () => {
+        if (!selectedDentist || !bookDate) {
+            alert("Please select a doctor and date first.")
+            return
+        }
+
+        if (!session?.user) {
+            alert("Please login first.")
+            return
+        }
+
+        try {
+            const avialbleTime:AvailbleTime = await getAvailableTime( selectedDentist, Day , (session?.user as any).token)
+            alert("Dentist: " + avialbleTime.dentistName + "\nDate: " + avialbleTime.date + " (" + avialbleTime.dayName + ")" + 
+                "\nStart Time: " + avialbleTime.workingHours.startTime + " End Time: " + avialbleTime.workingHours.endTime +
+                "\nBreak Start Time: " + avialbleTime.workingHours.breakStartTime + " Break End Time: " + avialbleTime.workingHours.breakEndTime +
+                "\nAvailble Time: " + avialbleTime.availableSlots + "\nBooking Time: " + avialbleTime.bookedSlots)
+        } catch (err: any) {
+            alert(err.message || "Something Wrong");
+        }
+    }  
 
     return (
         <div className="max-w-md !mx-auto !mt-20 !p-6 bg-white rounded-xl shadow-lg border border-gray-100">
@@ -69,14 +93,22 @@ export default function BookingPage() {
                             if (value) {
                                 const formattedDate = value.format("YYYY-MM-DDTHH:mm:ss.000") + "Z";
                                 setBookDate(formattedDate);
+                                const formattedDate2 = value.format("YYYY-MM-DD");
+                                setDay(formattedDate2)
                                 // console.log("Date for API:", formattedDate); 
                             } else {
                                 setBookDate("");
+                                setDay("")
                             }
                             }}
                         />
                     </div>
                 </div>
+            <button onClick={handleGetAvailableTime}
+            className="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold !py-3 !px-4 rounded-lg shadow-md hover:shadow-lg active:transform active:scale-[0.98] transition-all duration-150"
+            >
+            Check Available Time
+            </button>
             <button onClick={handleBooking}
             className="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold !py-3 !px-4 rounded-lg shadow-md hover:shadow-lg active:transform active:scale-[0.98] transition-all duration-150"
             >

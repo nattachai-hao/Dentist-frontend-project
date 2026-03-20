@@ -49,3 +49,14 @@ interface booking {
     createdAt: string,
     __v: string
 }
+
+interface AvailbleTime {
+    success: boolean,
+    date: string,
+    dayName: string,
+    dentistName: string,
+    workingHours: workingDaysDentist,
+    appointmentDuration: number,
+    availableSlots: [],
+    bookedSlots: []
+}
