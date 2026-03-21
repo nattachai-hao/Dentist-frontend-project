@@ -3,7 +3,7 @@ import { Card, CardContent, Typography, Button, Box, Chip } from "@mui/material"
 import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
 import deleteBooking from "@/libs/deleteBooking"
-import EditModal from "@/components/EditModal"
+import EditModal from "@/components/editModal"
 
 export default function ListBooking({ bookingData, dispatchBooking, token }: {
     bookingData: booking[],
