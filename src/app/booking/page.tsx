@@ -20,7 +20,6 @@ export default function BookingPage() {
             const data = await getDentists()
             setDentists(data.data) 
         }
-
         fetchData()
     }, [])
 
@@ -41,7 +40,7 @@ export default function BookingPage() {
         } catch (err: any) {
             alert(err.message || "Something Wrong");
         }
-    }   
+    }
 
     const handleGetAvailableTime = async () => {
         if (!selectedDentist || !bookDate) {
@@ -55,66 +54,94 @@ export default function BookingPage() {
         }
 
         try {
-            const avialbleTime:AvailbleTime = await getAvailableTime( selectedDentist, Day , (session?.user as any).token)
-            alert("Dentist: " + avialbleTime.dentistName + "\nDate: " + avialbleTime.date + " (" + avialbleTime.dayName + ")" + 
-                "\nStart Time: " + avialbleTime.workingHours.startTime + " End Time: " + avialbleTime.workingHours.endTime +
-                "\nBreak Start Time: " + avialbleTime.workingHours.breakStartTime + " Break End Time: " + avialbleTime.workingHours.breakEndTime +
-                "\nAvailble Time: " + avialbleTime.availableSlots + "\nBooking Time: " + avialbleTime.bookedSlots)
+            const avialbleTime: AvailbleTime = await getAvailableTime(
+                selectedDentist, Day, (session?.user as any).token
+            )
+
+            alert(
+                `Dentist: ${avialbleTime.dentistName}
+                Date: ${avialbleTime.date} (${avialbleTime.dayName})
+                Hours: ${avialbleTime.workingHours.startTime} - ${avialbleTime.workingHours.endTime}
+                Break: ${avialbleTime.workingHours.breakStartTime} - ${avialbleTime.workingHours.breakEndTime}
+                Available: ${avialbleTime.availableSlots}
+                Booked: ${avialbleTime.bookedSlots}`
+            )
         } catch (err: any) {
             alert(err.message || "Something Wrong");
         }
-    }  
+    }
 
     return (
-        <div className="max-w-md !mx-auto !mt-20 !p-6 bg-white rounded-xl shadow-lg border border-gray-100">
-            <h1 className="text-2xl font-bold text-gray-800 !mb-6 text-center">Booking Appointment</h1>
-                <div className="space-y-5">
-                    <div className="flex flex-col">
-                        <label className="text-sm font-medium text-gray-600 !mb-1">Select Dentist</label>
-                        <select 
-                        className="w-full p-2.5 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block outline-none transition-all"
+        <main className="flex justify-center items-center min-h-screen !px-4">
+            
+            <div className="bg-white w-full max-w-md rounded-2xl shadow-xl p-8 !space-y-6">
+
+                <div className="text-center">
+                    <h1 className="text-3xl font-bold text-green-700">
+                        Book Appointment
+                    </h1>
+                    <p className="text-gray-500 text-sm">
+                        Choose your dentist and time
+                    </p>
+                </div>
+
+                <div className="space-y-2">
+                    <label className="text-sm font-medium text-gray-600">
+                        Select Dentist
+                    </label>
+                    <select
+                        className="w-full p-3 border border-gray-300 rounded-lg bg-gray-50 focus:ring-2 focus:ring-green-500 outline-none"
                         onChange={(e) => setSelectedDentist(e.target.value)}
                         value={selectedDentist}
-                        >
-                        <option value="">-- กรุณาเลือกหมอ --</option>
+                    >
+                        <option value="">-- Select Dentist --</option>
                         {
                             dentists.map((d) => (
-                                <option key={d._id} value={d._id}>{d.name}</option>
+                                <option key={d._id} value={d._id}>
+                                    {d.name}
+                                </option>
                             ))
                         }
-                        </select>
-                    </div>
+                    </select>
+                </div>
 
-                    <div className="flex flex-col">
-                        <label className="text-sm font-medium text-gray-600 !mb-1">Select Date & Time</label>
-                        <div className="w-full">
-                        <DateReserve 
-                            onDateChange={(value: Dayjs | null) => {
+                <div className="space-y-2">
+                    <label className="text-sm font-medium text-gray-600">
+                        Select Date & Time
+                    </label>
+                    <DateReserve
+                        onDateChange={(value: Dayjs | null) => {
                             if (value) {
-                                const formattedDate = value.format("YYYY-MM-DDTHH:mm:ss.000") + "Z";
-                                setBookDate(formattedDate);
-                                const formattedDate2 = value.format("YYYY-MM-DD");
-                                setDay(formattedDate2)
-                                // console.log("Date for API:", formattedDate); 
+                                const formattedDate = value.format("YYYY-MM-DDTHH:mm:ss.000") + "Z"
+                                setBookDate(formattedDate)
+                                setDay(value.format("YYYY-MM-DD"))
                             } else {
-                                setBookDate("");
+                                setBookDate("")
                                 setDay("")
                             }
-                            }}
-                        />
-                    </div>
+                        }}
+                    />
                 </div>
-            <button onClick={handleGetAvailableTime}
-            className="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold !py-3 !px-4 rounded-lg shadow-md hover:shadow-lg active:transform active:scale-[0.98] transition-all duration-150"
-            >
-            Check Available Time
-            </button>
-            <button onClick={handleBooking}
-            className="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold !py-3 !px-4 rounded-lg shadow-md hover:shadow-lg active:transform active:scale-[0.98] transition-all duration-150"
-            >
-            Confirm Booking
-            </button>
+
+                <div className="space-y-3">
+
+                    <button
+                        onClick={handleGetAvailableTime}
+                        className="w-full bg-white border border-green-600 text-green-600 py-3 rounded-lg hover:bg-green-100 transition"
+                    >
+                        Check Available Time
+                    </button>
+
+                    <button
+                        onClick={handleBooking}
+                        className="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 shadow-md hover:shadow-lg transition"
+                    >
+                        Confirm Booking
+                    </button>
+
+                </div>
+
             </div>
-        </div>
+        </main>
     )
 }

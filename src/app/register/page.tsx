@@ -2,16 +2,15 @@
 import { TextField, Button } from "@mui/material";
 import { useState } from "react";
 import userRegister from "@/libs/userRegister";
-import userLogin from "@/libs/userLogin";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react"
 
-export default function register() {
+export default function Register() {
 
-    const [ name , setName ] = useState<string>("")
-    const [ tel , setTel ] = useState<string>("")
-    const [ email , setEmail ] = useState<string>("")
-    const [ password , setPassword ] = useState<string>("")
+    const [name, setName] = useState("")
+    const [tel, setTel] = useState("")
+    const [email, setEmail] = useState("")
+    const [password, setPassword] = useState("")
     const router = useRouter()
 
     const handleRegister = async () => {
@@ -20,11 +19,10 @@ export default function register() {
                 alert("กรอกข้อมูลให้ครบ")
                 return
             }
+
             const res = await userRegister(name, tel, email, password)
-            
-            if (!res) {
-                throw new Error("Register failed")
-            }
+
+            if (!res) throw new Error("Register failed")
 
             const result = await signIn("credentials", {
                 email,
@@ -37,37 +35,86 @@ export default function register() {
                 return
             }
 
-            console.log("Register success:", res)
             router.push("/")
 
         } catch (err: any) {
-            alert(err.message || "เกิดข้อผิดพลาดบางอย่าง");
+            alert(err.message || "เกิดข้อผิดพลาดบางอย่าง")
         }
     }
 
     return (
-        <main className="flex flex-col items-center w-[100%] !space-y-4">
-            <div className="text-3xl font-semibold !m-[10px] text-black ">Register</div>
-            <div className="flex items-center">
-                <label className="!mr-[10px] !mt-[20px]">User Name: </label>
-                <TextField type="text" variant="standard" required name="UserName" label="UserName" placeholder="UserName" className="w-[200px]" onChange={(e) => {setName(e.target.value)}}/>
-            </div>
-            <div className="flex items-center">
-                <label className="!mr-[10px] !mt-[30px]">Telephone: </label>
-                <TextField type="tel" variant="standard" required name="Telephone" label="Telephone" placeholder="Telephone" className="w-[200px]" onChange={(e) => {setTel(e.target.value)}}/>
-            </div>
-            <div className="flex items-center">
-                <label className="!mr-[10px] !mt-[30px]">Email: </label>
-                <TextField type="email" variant="standard" required name="email" label="email" placeholder="email" className="w-[200px]" onChange={(e) => {setEmail(e.target.value)}}/>
-            </div>
-            <div className="flex items-center">
-                <label className="!mr-[10px] !mt-[30px]">Password: </label>
-                <TextField type="password" variant="standard" required name="password" label="password" placeholder="password" className="w-[200px]" onChange={(e) => {setPassword(e.target.value)}}/>
-            </div>
-            <div>
-                <Button variant="contained" color="primary"  name="Book Venue"  type="button" onClick={handleRegister}>
-                    register
+        <main className="flex justify-center items-center min-h-screen !px-4">
+            
+            <div className="bg-white w-full max-w-md rounded-2xl shadow-xl !p-8 !space-y-6">
+
+                {/* Title */}
+                <div className="text-center">
+                    <h1 className="text-3xl font-bold text-green-700">Create Account</h1>
+                    <p className="text-gray-500 text-sm">Register to book your dentist</p>
+                </div>
+
+                {/* Form */}
+                <div className="!space-y-4">
+
+                    <TextField
+                        fullWidth
+                        label="User Name"
+                        variant="outlined"
+                        onChange={(e) => setName(e.target.value)}
+                    />
+
+                    <TextField
+                        fullWidth
+                        label="Telephone"
+                        variant="outlined"
+                        onChange={(e) => setTel(e.target.value)}
+                    />
+
+                    <TextField
+                        fullWidth
+                        type="email"
+                        label="Email"
+                        variant="outlined"
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
+
+                    <TextField
+                        fullWidth
+                        type="password"
+                        label="Password"
+                        variant="outlined"
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
+                </div>
+
+                {/* Button */}
+                <Button
+                    fullWidth
+                    variant="contained"
+                    size="large"
+                    onClick={handleRegister}
+                    sx={{
+                        backgroundColor: "#16a34a",
+                        "&:hover": { backgroundColor: "#15803d" },
+                        borderRadius: "10px",
+                        textTransform: "none",
+                        fontSize: "16px"
+                    }}
+                >
+                    Register
                 </Button>
+
+                {/* Footer */}
+                <p className="text-center text-sm text-gray-500">
+                    Already have an account?{" "}
+                    <span 
+                        className="text-green-600 cursor-pointer hover:underline"
+                        onClick={() => router.push("/api/auth/signin")}
+                    >
+                        Sign in
+                    </span>
+                </p>
+
             </div>
         </main>
     )
