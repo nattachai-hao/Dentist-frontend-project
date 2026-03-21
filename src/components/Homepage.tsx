@@ -14,7 +14,7 @@ export default function Homepage() {
                 Browse Dentists
             </a>
             <a href="/booking" className="bg-white border border-green-600 text-green-600 px-6 py-3 rounded-lg hover:bg-green-100 transition">
-                My Booking
+                Booking
             </a>
             </div>
         </section>
