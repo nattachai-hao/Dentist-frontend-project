@@ -70,7 +70,8 @@ export default function EditModal({ open, handleClose, booking, token, dispatchB
                         <DateReserve
                             onDateChange={(value: Dayjs | null) => {
                             if (value) {
-                                const formattedDate = value.toISOString();
+                                // const formattedDate = value.format();
+                                const formattedDate = value.format("YYYY-MM-DDTHH:mm:ss.000") + "Z";
                                 setNewDate(formattedDate)
                                 // console.log("Date for API:", formattedDate); 
                             } else {

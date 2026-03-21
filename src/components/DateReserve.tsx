@@ -25,8 +25,6 @@ export default function DateReserve({ onDateChange }: { onDateChange: (value: Da
         setReserveDate(newValue)
         
         if (newValue) {
-            // .toISOString(true) ตัว true จะช่วยรักษาค่า Offset (+07:00) ไว้
-            // ไม่ให้มันย้อนกลับไปเป็น UTC (Z) ที่ทำให้เวลาหายไป 7 ชั่วโมง
             onDateChange(newValue) 
             // console.log("Selected Date (Local):", newValue.format("YYYY-MM-DD HH:mm A"))
         } else {

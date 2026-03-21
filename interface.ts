@@ -50,7 +50,7 @@ interface booking {
     __v: string
 }
 
-interface AvailbleTime {
+interface AvailableTime {
     success: boolean,
     date: string,
     dayName: string,
@@ -59,4 +59,13 @@ interface AvailbleTime {
     appointmentDuration: number,
     availableSlots: [],
     bookedSlots: []
+}
+
+interface AvailData {
+    Dentist: string,
+    Date: string,
+    Hours: string,
+    Break: string,
+    Available: string,
+    Booked: string,
 }

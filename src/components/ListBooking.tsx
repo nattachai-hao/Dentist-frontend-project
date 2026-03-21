@@ -3,13 +3,7 @@ import { Card, CardContent, Typography, Button, Box, Chip } from "@mui/material"
 import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
 import deleteBooking from "@/libs/deleteBooking"
-import EditModal from "@/components/editModal"
-import dayjs from "dayjs";
-import utc from "dayjs/plugin/utc";
-import timezone from "dayjs/plugin/timezone";
-
-dayjs.extend(utc);
-dayjs.extend(timezone);
+import EditModal from "@/components/EditModal"
 
 export default function ListBooking({ bookingData, dispatchBooking, token }: {
     bookingData: booking[],
@@ -36,7 +30,6 @@ export default function ListBooking({ bookingData, dispatchBooking, token }: {
             {bookingData.map((booking: any) => {
 
                 // const date = new Date(booking.apptDate)
-                const displayDate = dayjs(booking.apptDate).tz("Asia/Bangkok").format("DD/MM/YYYY hh:mm A");
                 
                 return (
                     <Card
@@ -69,7 +62,7 @@ export default function ListBooking({ bookingData, dispatchBooking, token }: {
 
                                 <Box className="mt-2">
                                     <Chip
-                                        label={displayDate}
+                                        label={booking.apptDate}
                                         sx={{ bgcolor: "#dcfce7", color: "#166534", fontWeight: "500" }}
                                     />
                                 </Box>

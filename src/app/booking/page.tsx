@@ -6,6 +6,7 @@ import DateReserve from "@/components/DateReserve"
 import { Dayjs } from "dayjs";
 import { useSession } from "next-auth/react"
 import getAvailableTime from "@/libs/getAvailableTime"
+import AvailTime from "@/components/AvailTime"
 
 export default function BookingPage() {
 
@@ -14,6 +15,9 @@ export default function BookingPage() {
     const [bookDate, setBookDate] = useState<string>("")
     const [Day, setDay] = useState<string>("")
     const { data: session } = useSession()
+
+    const [open, setOpen] = useState(false)
+    const [availData, setAvailData] = useState<AvailData | null>(null)
 
     useEffect(() => {
         const fetchData = async () => {
@@ -54,19 +58,32 @@ export default function BookingPage() {
         }
 
         try {
-            const avialbleTime: AvailbleTime = await getAvailableTime(
+            const availableTime: AvailableTime = await getAvailableTime(
                 selectedDentist, Day, (session?.user as any).token
             )
 
-            alert(
-                `Dentist: ${avialbleTime.dentistName}
-                Date: ${avialbleTime.date} (${avialbleTime.dayName})
-                Hours: ${avialbleTime.workingHours.startTime} - ${avialbleTime.workingHours.endTime}
-                Break: ${avialbleTime.workingHours.breakStartTime} - ${avialbleTime.workingHours.breakEndTime}
-                Available: ${avialbleTime.availableSlots}
-                Booked: ${avialbleTime.bookedSlots}`
-            )
-        } catch (err: any) {
+            // alert(
+            //     `Dentist: ${availableTime.dentistName}
+            //     Date: ${availableTime.date} (${availableTime.dayName})
+            //     Hours: ${availableTime.workingHours.startTime} - ${availableTime.workingHours.endTime}
+            //     Break: ${availableTime.workingHours.breakStartTime} - ${availableTime.workingHours.breakEndTime}
+            //     Available: ${availableTime.availableSlots}
+            //     Booked: ${availableTime.bookedSlots}`
+            // )
+
+            setAvailData({
+                Dentist: `${availableTime.dentistName}`,
+                Date: `${availableTime.date} (${availableTime.dayName})`,
+                Hours: `${availableTime.workingHours.startTime} - ${availableTime.workingHours.endTime}`,
+                Break: `${availableTime.workingHours.breakStartTime} - ${availableTime.workingHours.breakEndTime}`,
+                Available: `${availableTime.availableSlots}`,
+                Booked: `${availableTime.bookedSlots}`
+            })
+
+            setOpen(true)
+
+        }
+        catch (err: any) {
             alert(err.message || "Something Wrong");
         }
     }
@@ -112,7 +129,8 @@ export default function BookingPage() {
                     <DateReserve
                         onDateChange={(value: Dayjs | null) => {
                             if (value) {
-                                const formattedDate = value.toISOString();
+                                // const formattedDate = value.format();
+                                const formattedDate = value.format("YYYY-MM-DDTHH:mm:ss.000") + "Z";
                                 setBookDate(formattedDate)
                                 setDay(value.format("YYYY-MM-DD"))
                             } else {
@@ -142,6 +160,12 @@ export default function BookingPage() {
                 </div>
 
             </div>
+            {
+            availData && (<AvailTime
+                open={open} 
+                handleClose={()=>setOpen(false)} 
+                availData={availData}/>)
+            }
         </main>
     )
 }
