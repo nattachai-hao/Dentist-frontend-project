@@ -75,7 +75,7 @@ export default function EditModal({ open, handleClose, booking, token, dispatchB
                                 setNewDate(formattedDate)
                                 // console.log("Date for API:", formattedDate); 
                             } else {
-                                setNewDate(booking.apptDate)
+                                setNewDate(booking.apptDate);
                             }
                             }}
                         />
