@@ -70,17 +70,23 @@ export default function BookingPage() {
             //     Available: ${availableTime.availableSlots}
             //     Booked: ${availableTime.bookedSlots}`
             // )
-
-            setAvailData({
+            if(availableTime.workingHours){
+                setAvailData({
                 Dentist: `${availableTime.dentistName}`,
                 Date: `${availableTime.date} (${availableTime.dayName})`,
                 Hours: `${availableTime.workingHours.startTime} - ${availableTime.workingHours.endTime}`,
                 Break: `${availableTime.workingHours.breakStartTime} - ${availableTime.workingHours.breakEndTime}`,
                 Available: `${availableTime.availableSlots}`,
                 Booked: `${availableTime.bookedSlots}`
-            })
+                })
+                setOpen(true)
+            }
+            else{
+                alert(`This dentist doesn't work on this day`)
+            }
+            
 
-            setOpen(true)
+            
 
         }
         catch (err: any) {

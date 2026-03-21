@@ -43,13 +43,13 @@ export default function EditModal({ open, handleClose, booking, token, dispatchB
         
     return (
         <Dialog open={open} onClose={handleClose} fullWidth maxWidth="xs" PaperProps={{ sx: { borderRadius: 5, p: 2 } }}>
-            <DialogTitle sx={{ fontWeight: 'bold', textAlign: 'center', fontSize: '1.5rem' }}>
+            <DialogTitle color="green" sx={{ fontWeight: 'bold', textAlign: 'center', fontSize: '1.5rem' }}>
                 Edit Appointment
             </DialogTitle>
             <DialogContent>
                 <Box sx={{ mt: 2, display: 'flex', flexDirection: 'column', gap: 3 }}>
                    <Box sx={{ px: 1 }}>
-                        <Typography variant="caption" color="primary" sx={{ fontWeight: 'bold', letterSpacing: 1, mb: 1, display: 'block' }}>
+                        <Typography variant="caption" color="green" sx={{ fontWeight: 'bold', letterSpacing: 1, mb: 1, display: 'block' }}>
                             SELECT DENTIST
                         </Typography>
                         <FormControl fullWidth size="small">
@@ -87,7 +87,7 @@ export default function EditModal({ open, handleClose, booking, token, dispatchB
                     fullWidth 
                     variant="contained" 
                     onClick={handleSave} 
-                    sx={{ borderRadius: 3, py: 1.5, fontWeight: 'bold', fontSize: '1rem', bgcolor: '#1976d2' }}
+                    sx={{ borderRadius: 3, py: 1.5, fontWeight: 'bold', fontSize: '1rem', bgcolor: '#1b5e20' }}
                 >
                     Confirm Update
                 </Button>
