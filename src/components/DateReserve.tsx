@@ -28,7 +28,7 @@ export default function DateReserve({ onDateChange }: { onDateChange: (value: Da
             // .toISOString(true) ตัว true จะช่วยรักษาค่า Offset (+07:00) ไว้
             // ไม่ให้มันย้อนกลับไปเป็น UTC (Z) ที่ทำให้เวลาหายไป 7 ชั่วโมง
             onDateChange(newValue) 
-            console.log("Selected Date (Local):", newValue.format("YYYY-MM-DD HH:mm:ss"))
+            // console.log("Selected Date (Local):", newValue.format("YYYY-MM-DD HH:mm A"))
         } else {
             onDateChange(null)
         }
@@ -41,12 +41,13 @@ export default function DateReserve({ onDateChange }: { onDateChange: (value: Da
                     label="จองวันที่และเวลา"
                     value={reserveDate}
                     onChange={handleChange}
-                    // กำหนด format การแสดงผลในช่อง Input ให้ดูง่าย
-                    format="DD/MM/YYYY HH:mm"
+                    format="DD/MM/YYYY hh:mm A"
+                    ampm={true}
                     slotProps={{
                         textField: {
-                            size: "small",
-                            className: "bg-white w-[250px]"
+                            size: "medium",
+                            fullWidth: true,
+                            className: "bg-gray-50 rounded-lg"
                         }
                     }}
                 />

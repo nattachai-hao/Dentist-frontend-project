@@ -112,7 +112,7 @@ export default function BookingPage() {
                     <DateReserve
                         onDateChange={(value: Dayjs | null) => {
                             if (value) {
-                                const formattedDate = value.format("YYYY-MM-DDTHH:mm:ss.000") + "Z"
+                                const formattedDate = value.toISOString();
                                 setBookDate(formattedDate)
                                 setDay(value.format("YYYY-MM-DD"))
                             } else {

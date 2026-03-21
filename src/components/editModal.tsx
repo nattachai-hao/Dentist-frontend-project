@@ -5,7 +5,6 @@ import { Dialog, DialogTitle, DialogContent, DialogActions, Button, Box, Typogra
 import { Dayjs } from "dayjs"
 import DateReserve from "./DateReserve"
 import editBooking from "@/libs/editBooking"
-import Dentist from "@/app/dentist/page"
 
 export default function EditModal({ open, handleClose, booking, token, dispatchBooking }: any) {
 
@@ -71,7 +70,7 @@ export default function EditModal({ open, handleClose, booking, token, dispatchB
                         <DateReserve
                             onDateChange={(value: Dayjs | null) => {
                             if (value) {
-                                const formattedDate = value.format("YYYY-MM-DDTHH:mm:ss.000") + "Z";
+                                const formattedDate = value.toISOString();
                                 setNewDate(formattedDate)
                                 // console.log("Date for API:", formattedDate); 
                             } else {
