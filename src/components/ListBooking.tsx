@@ -30,6 +30,20 @@ export default function ListBooking({ bookingData, dispatchBooking, token }: {
             {bookingData.map((booking: any) => {
 
                 // const date = new Date(booking.apptDate)
+                const [datePart, fullTimePart] = booking.apptDate.split('T');
+                
+                const timePart = fullTimePart.substring(0, 5);
+                const [strHours, minutes] = timePart.split(':');
+
+                let hours = parseInt(strHours);
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+
+                hours = hours % 12;
+                hours = hours ? hours : 12;
+
+                const finalHours = String(hours).padStart(2, '0');
+
+                const resultDate = `${datePart} ${finalHours}:${minutes} ${ampm}`;
                 
                 return (
                     <Card
@@ -62,7 +76,7 @@ export default function ListBooking({ bookingData, dispatchBooking, token }: {
 
                                 <Box className="mt-2">
                                     <Chip
-                                        label={booking.apptDate}
+                                        label={resultDate}
                                         sx={{ bgcolor: "#dcfce7", color: "#166534", fontWeight: "500" }}
                                     />
                                 </Box>
